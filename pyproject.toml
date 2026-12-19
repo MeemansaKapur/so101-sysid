@@ -1,0 +1,41 @@
+[project]
+name = "so101-sysid"
+version = "0.1.0"
+description = "System identification and sim-to-real fidelity for the SO-101 arm (MuJoCo)"
+authors = [
+    { name = "MeemansaKapur", email = "f20221833@hyderabad.bits-pilani.ac.in" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "cma>=4.6.0",
+    "matplotlib>=3.11.2",
+    "mujoco>=4.2.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pin>=4.1.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.5",
+    "scipy>=1.18.1",
+    "typer>=0.29.5",
+]
+
+[project.scripts]
+sysid = "sysid.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv.build-backend]
+module-name = "sysid"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: longer tests (recovery smoke test)"]
