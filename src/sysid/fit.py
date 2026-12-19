@@ -41,8 +41,8 @@ class FitConfig:
     max_nfev_stage3: int = 30
     multistart: int = 0              # LHS starts per joint in stage 2 (0 = nominal start only)
     prune: bool = True
-    rel_ci_max: float = 1.0          # prune if relative 95 % CI (autocorr.-corrected) > 100 %
-    corr_max: float = 0.995          # ... or |corr| above this with a better-determined partner
+    rel_ci_max: float = 1.0          # prune if relative 95 % CI (window-clustered sandwich) > 100 %
+    corr_max: float = 1.01           # correlation alone never prunes (see DECISIONS D-09)
     skip_stage2: bool = False
     ftol: float = 1e-6
     xtol: float = 1e-6

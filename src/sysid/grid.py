@@ -10,7 +10,7 @@ cut of the full mix), with a fresh hidden truth per seed. Factors:
 * excitation         steps / chirps / Fourier (random) / Fourier (optimised, same length as random) / full
 
 Per fit: relative error of every parameter, whether it is identifiable (rel. 95 % CI < 100 %),
-whether its 95 % CI covers the truth (naive and autocorrelation-corrected), held-out RMSE on
+whether its 95 % CI covers the truth (naive and window-clustered sandwich), held-out RMSE on
 task-like motions vs the oracle (true parameters, same model class). Results append to a JSONL
 file, so the grid resumes after an interruption.
 """

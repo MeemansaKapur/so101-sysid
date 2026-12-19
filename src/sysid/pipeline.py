@@ -160,9 +160,15 @@ def run_headline(seed: int = 0, out: Path | None = None, bootstrap_B: int = 20, 
         rule_rows.append({"rule": rname, "n_free": len(candidates[rname][1].space.names),
                           "val_rmse_deg": float(sm.rmse_deg.iloc[0]), "val_ee_p95_mm": float(sm.ee_p95_mm.iloc[0])})
         log(f"[select] {rname:14s} free={rule_rows[-1]['n_free']:2d} S1-val RMSE {rule_rows[-1]['val_rmse_deg']:.4f} deg")
-    best = min(rule_rows, key=lambda r: r["val_rmse_deg"])["rule"]
+    # Rule: prune only individually undetermined parameters (CI-only). The comparison above is a
+    # sensitivity check on S1-val; it is reported, and the rule is overridden only if CI-only were
+    # more than 2 % worse than the best alternative.
+    best_val = min(r["val_rmse_deg"] for r in rule_rows)
+    ci_val = next(r["val_rmse_deg"] for r in rule_rows if r["rule"] == "ci_only")
+    best = "ci_only" if ci_val <= 1.02 * best_val else min(rule_rows, key=lambda r: r["val_rmse_deg"])["rule"]
     params_id, obj_id, ident_id, pruned = candidates[best]
-    log(f"[select] chosen pruning rule: {best}")
+    log(f"[select] pruning rule used: {best} (S1-val RMSE spread across rules "
+        f"{min(r['val_rmse_deg'] for r in rule_rows):.4f}-{max(r['val_rmse_deg'] for r in rule_rows):.4f} deg)")
     space_id = obj_id.space
 
     # 5. global checks: CMA-ES per joint (stage-2 problems) + local CMA polish of the final fit
@@ -248,7 +254,7 @@ def run_headline(seed: int = 0, out: Path | None = None, bootstrap_B: int = 20, 
                      "truth_seed": seed, "data_sessions": ["S1"], "training_trajectories": [t.name for t in train],
                      "pruning_rule": best, "pruned": [list(p) for p in pruned],
                      "q0_offset_source": "static calibration, base tag, 20 poses",
-                     "ci_method": "Jacobian covariance inflated by residual autocorrelation time",
+                     "ci_method": "window-clustered sandwich covariance of the OE residuals",
                      "bootstrap_ci95": {n: list(v) for n, v in boot_ci.items()}, "lambda_prior": cfg.lam,
                      "sim_dt": 0.0005, "integrator": "implicitfast"})
     stamp = time.strftime("%Y%m%d")

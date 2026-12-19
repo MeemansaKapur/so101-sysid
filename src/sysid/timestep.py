@@ -60,7 +60,8 @@ def run(out: Path | None = None, log=print) -> dict:
     md += [f"| {r['dt_ms']:g} | {r['rms_deg']:.4f} | {r['p99_deg']:.3f} | {r['max_deg']:.3f} | "
            f"{'yes' if r['rms_deg'] < thr else 'no'} |" for r in rows]
     md += ["", f"Chosen identifier timestep: **{SIM_DT * 1e3:g} ms** ({'passes' if res['chosen_passes'] else 'FAILS'}). "
-           "2 ms was the initial choice and was rejected: besides its larger error, torque-saturation switching "
+           "2 ms was the initial choice and was rejected even where it passes the RMS criterion: its worst-case "
+           "error is several times larger, and torque-saturation switching "
            "becomes quantised to the step grid at 2 ms (the servo crosses its ±0.17 deg linear band in under one "
            "step), which made finite-difference gradients inconsistent (gradient components changed by >3x "
            "between FD steps 1e-2 and 1e-4) and stalled the trust-region solver. See DECISIONS.md D-07."]

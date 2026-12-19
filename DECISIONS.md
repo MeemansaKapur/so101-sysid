@@ -53,13 +53,15 @@ minimum at the truth. The identifiability analysis then *measures* delay's corre
 instead of assuming it.
 
 ## D-07 Identifier timestep 0.5 ms *(changed during build)*
-Planned: 2 ms. Measured (`reports/timestep_convergence.md`): 2 ms is off by up to 0.37° vs a 0.25 ms
-reference, and torque-saturation switching becomes quantised to the step grid (the servo crosses its
-±0.17° linear band in less than one 2 ms step). That made finite-difference gradients inconsistent: on
-the elbow problem, gradient components changed by >3× between FD steps 1e-2 and 1e-4, and the
-trust-region solver stalled even when started 0.1 (log units) from the truth (cost 2 851 vs 8 at the truth).
-At 0.5 ms the gradient is consistent across FD steps (−58.6k / −58.1k / −56.5k) and trf converges to within
-1 % from truth+0.1. Cost: 4× more simulation, affordable at ~2.8 M steps/s batched.
+Planned: 2 ms. The convergence study (`reports/timestep_convergence.md`) shows 2 ms *passes* the RMS
+criterion (RMS 0.017° vs a 0.029° threshold = 0.1× the identified model's held-out RMSE), but its
+worst-case error is 0.30°. The decisive problem was gradients, not RMS. At 2 ms the servo crosses its
+±0.17° linear band in less than one step, so torque-saturation switching is quantised to the step grid.
+On the elbow problem, finite-difference gradient components changed by >3× between FD steps 1e-2 and 1e-4.
+The trust-region solver stalled even when started 0.1 (log units) from the truth (cost 2 851 vs 8 at the
+truth). At 0.5 ms the gradient is consistent across FD steps (−58.6k / −58.1k / −56.5k), trf converges
+to within 1 % from truth+0.1, and the RMS error vs reference is 0.003°. Cost: 4× more simulation,
+affordable at ~2.8 M steps/s batched.
 
 ## D-08 Optimiser: staged trf + multistart, CMA-ES as a check
 Stage 2 per joint (only that joint's residuals scored: the others still carry nominal parameters),
@@ -70,15 +72,29 @@ trf with 9 starts never did. After D-07, trf is the primary method again; CMA is
 *Rejected:* MJX / differentiable simulation (gradients through dry friction and clipping are uninformative;
 FD on 26 parameters costs ~13 s per Jacobian here).
 
-## D-09 Identifiability, pruning and the rule actually used *(changed during build)*
-CIs from the Jacobian, inflated by the integrated autocorrelation time of the residuals (OE residuals
-are strongly autocorrelated, so naive CIs are overconfident); moving-block bootstrap (resample 1.5 s windows
-within each trajectory); SVD of the sensitivity matrix.
-Pruning: the context proposed "rel. CI > 100 % **or** |corr| > 0.95". On the realistic data the 0.95 rule fixed
-7 parameters whose marginal CIs were < 20 % (correlated but well determined with ~47 k samples) and biased
-the refit. The rule is now chosen on the **same-day validation set** (S1-val) among {none, CI only,
-CI + |corr| > 0.995, CI + |corr| > 0.95}; the different-day test set is never used for a decision.
-See `reports/phase_a/summary.json → pruning_selection`.
+## D-09 Uncertainty and pruning *(changed during build)*
+**CIs.** Naive Jacobian covariance, plus a **window-clustered sandwich** covariance (robust to any
+within-window correlation; windows assumed independent), plus a moving-block bootstrap (1.5 s windows
+resampled within each trajectory). The first robust attempt inflated the naive CIs by the integrated
+autocorrelation time of the residuals. On the real residuals it returned τ = 1.0 (no correction) because
+the residuals ring at the servo's ~26 Hz and the ACF sum cancels. It was replaced, and the replacement is
+unit-tested (`tests/test_identifiability.py`: naive coverage < 60 %, sandwich 88–99 % on a clustered
+linear model).
+**Pruning.** The context proposed "rel. CI > 100 % **or** |corr| > 0.95". Measured on S1-val
+(same-day held-out tasks): none / CI-only / CI + |corr| > 0.995 / CI + |corr| > 0.95 give held-out RMSE
+0.3128 / 0.3128 / 0.3128 / 0.3129°, so prediction is insensitive to the rule. The rule used is
+**CI-only**: fix to nominal only the parameters the data cannot determine individually. Correlated pairs
+are still determined jointly, and fixing one of them to nominal would only move its error into the
+reported value. The comparison is re-run and recorded on every headline run
+(`summary.json → pruning_selection`). S2 is never used for this.
+
+## D-09b Noise weights from all-joints-static segments *(changed during build)*
+The first estimator used segments where only joint j was commanded still. Other joints moving then
+shake joint j through its gear play, and it over-estimated σ by 4–7× (pan 0.36°, elbow 0.32° vs
+~0.05° true). Now *every* joint must be still, and a linear trend is removed. Lift, elbow and wrist flex
+give 0.052–0.057° (sensor noise 0.044° + quantisation 0.025°). Pan and wrist roll still give 0.35° / 0.23°
+because they are unloaded and genuinely wander inside the backlash at rest. That variance is real and
+repeatable, so down-weighting those joints is correct, but it is *process* noise, not sensor noise.
 
 ## D-10 Zero offsets from a static calibration with a base reference
 20 static poses, tag pose on the gripper (σ = 1 mm, 0.5°), fit q0 offsets by FK. *Finding:* with

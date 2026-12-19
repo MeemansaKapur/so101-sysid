@@ -66,7 +66,7 @@ def param_recovery(rows: list[dict], path: str, title: str = "Parameter recovery
     axes[0].set_ylabel("estimate / truth (log)")
     axes[0].set_yticks([0.25, 0.5, 0.9, 1, 1.1, 2, 4], ["0.25", "0.5", "0.9", "1", "1.1", "2", "4"])
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker="o", color=S1, ls="", ms=7, label="identified (bar: 95% CI, autocorr.-corrected)"),
+    h = [Line2D([], [], marker="o", color=S1, ls="", ms=7, label="identified (bar: 95% CI, window-clustered sandwich)"),
          Line2D([], [], marker="o", color=INK2, mfc=SURF, ls="", ms=7, label="pruned, fixed to nominal"),
          Line2D([], [], marker="x", color=S2, ls="", ms=6, label="nominal (start)")]
     fig.legend(handles=h, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.08))

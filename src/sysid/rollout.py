@@ -37,9 +37,9 @@ from .params import ALL_JOINTS, ARM_JOINTS, ParamSet
 
 NTHREAD = max(1, min(int(os.environ.get("SYSID_THREADS", os.cpu_count() or 4)), 16))
 STATE_SPEC = mujoco.mjtState.mjSTATE_FULLPHYSICS
-# Identifier timestep. 2 ms fails the convergence test (max 0.37 deg vs a 0.25 ms reference) and makes
-# torque-saturation switching quantised to the step grid, which breaks finite-difference gradients.
-# 0.5 ms: 0.002 deg RMS vs reference, consistent gradients. See reports/timestep_convergence.md.
+# Identifier timestep 0.5 ms. 2 ms passes the RMS convergence criterion but has 0.3 deg worst-case error,
+# and quantises torque-saturation switching to the step grid, which made finite-difference gradients
+# inconsistent and stalled the solver. See reports/timestep_convergence.md and DECISIONS.md D-07.
 SIM_DT = 0.0005
 
 

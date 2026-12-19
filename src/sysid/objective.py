@@ -19,19 +19,25 @@ from .truth_sim import TICK
 
 
 def estimate_noise_sigma(trajs: list[Trajectory], min_hold: int = 40, settle: int = 25) -> np.ndarray:
-    """Per-joint measurement noise from quasi-static segments (command constant for >= min_hold samples,
-    skipping the first ``settle`` samples). Floors at the quantisation std TICK/sqrt(12)."""
+    """Per-joint measurement noise from truly static segments: *all* arm commands constant for
+    >= min_hold samples, skipping the first ``settle`` samples, with a linear trend removed (slow sag).
+    Requiring every joint to be still matters: if only joint j is held while others move, coupling
+    shakes joint j through its gear play and the 'noise' estimate absorbs that motion (measured:
+    4-7x the true sensor noise). Floored at the quantisation std TICK/sqrt(12)."""
     vals: list[list[float]] = [[] for _ in range(5)]
     for tr in trajs:
-        for j in range(5):
-            du = np.abs(np.diff(tr.u[:, j])) > 1e-9
-            change = np.concatenate([[0], np.where(du)[0] + 1, [tr.n]])
-            for a, b in zip(change[:-1], change[1:]):
-                if b - a >= min_hold:
-                    seg = tr.q[a + settle:b, j]
-                    seg = seg[np.isfinite(seg)]
-                    if len(seg) > 5:
-                        vals[j].append(np.var(seg - np.median(seg)))
+        moving = np.concatenate([[True], (np.abs(np.diff(tr.u, axis=0)) > 1e-9).any(1)])
+        change = np.concatenate([np.where(moving)[0], [tr.n]])
+        for a, b in zip(change[:-1], change[1:]):
+            if b - a < min_hold:
+                continue
+            for j in range(5):
+                seg = tr.q[a + settle:b, j]
+                k = np.isfinite(seg)
+                if k.sum() > 5:
+                    tt = np.arange(len(seg))[k]
+                    resid = seg[k] - np.polyval(np.polyfit(tt, seg[k], 1), tt)
+                    vals[j].append(np.mean(resid**2))
     floor = TICK / np.sqrt(12)
     return np.array([max(np.sqrt(np.median(v)) if v else floor, floor) for v in vals])
 

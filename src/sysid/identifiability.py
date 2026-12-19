@@ -4,9 +4,13 @@
 2. SVD of S: small singular values = directions the data cannot determine; the right singular
    vectors say which parameter combinations are confounded.
 3. Covariance  Sigma = s^2 (S^T S)^-1, s^2 = RSS / (N - p)  ->  95 % CIs and correlation matrix.
-   Residuals of a windowed output-error fit are autocorrelated, so the naive formula is
-   overconfident; we also report CIs inflated by the integrated autocorrelation time of the
-   residuals (effective sample size N_eff = N / tau_int).
+   Residuals of a windowed output-error fit are correlated within a window (and oscillatory: the
+   servo rings at ~26 Hz), so the naive formula is overconfident. We also report the
+   **window-clustered sandwich** covariance
+       Sigma_cl = (S^T S)^-1 (sum_w S_w^T r_w r_w^T S_w) (S^T S)^-1,
+   valid under arbitrary within-window correlation/heteroscedasticity, assuming windows are
+   independent. (An integrated-autocorrelation-time inflation was tried first and rejected: on
+   oscillatory residuals the ACF sum cancels and it returned tau = 1, i.e. no correction.)
 4. Pruning: a parameter with relative 95 % CI > 100 % or |corr| > 0.95 with a better-determined
    partner is fixed to nominal and the fit repeated.
 5. Bootstrap: moving-block (window) resampling within each trajectory, refit, percentile CIs.
@@ -28,7 +32,7 @@ class Identifiability:
     names: list[str]
     x: np.ndarray
     se_x: np.ndarray                 # naive standard errors in x-space
-    se_x_eff: np.ndarray             # autocorrelation-corrected
+    se_x_eff: np.ndarray             # window-clustered sandwich (robust) standard errors
     corr: np.ndarray
     singular_values: np.ndarray
     Vt: np.ndarray
@@ -38,7 +42,7 @@ class Identifiability:
     n_data: int
     rel_ci95: np.ndarray = field(default=None)       # relative half-width (log params) / abs for linear
     ci95: dict = field(default_factory=dict)          # physical-units CI (naive)
-    ci95_eff: dict = field(default_factory=dict)      # physical-units CI (autocorr-corrected)
+    ci95_eff: dict = field(default_factory=dict)      # physical-units CI (sandwich)
 
     def summary_rows(self, space: ParamSpace, truth: ParamSet | None = None) -> list[dict]:
         p = space.from_x(self.x)
@@ -91,7 +95,18 @@ def analyze(S: np.ndarray, r_data: np.ndarray, x: np.ndarray, space: ParamSpace,
     d = np.where(se > 0, se, 1.0)
     corr = cov / np.outer(d, d)
     tau = integrated_autocorr_time(r_data.reshape(-1, nres_cols), segments) if segments else 1.0
-    se_eff = se * np.sqrt(tau)
+    if segments:
+        Sinv = (Vt.T / np.maximum(sv, tiny) ** 2) @ Vt          # (S^T S)^-1
+        meat = np.zeros((p, p))
+        for sl in segments:
+            rows = slice(sl.start * nres_cols, sl.stop * nres_cols)
+            g = S[rows].T @ r_data[rows]
+            meat += np.outer(g, g)
+        G = len(segments)
+        cov_cl = (G / max(G - 1, 1)) * Sinv @ meat @ Sinv     # small-sample cluster correction
+        se_eff = np.sqrt(np.maximum(np.diag(cov_cl), 0))
+    else:
+        se_eff = se.copy()
     ident = Identifiability(list(space.names), x.copy(), se, se_eff, corr, sv, Vt,
                             float(sv.max() / max(sv.min(), tiny)), s2, tau, N)
     ident.rel_ci95 = np.empty(p)

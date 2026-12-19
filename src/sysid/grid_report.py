@@ -100,7 +100,7 @@ def _figures(S: pd.DataFrame, out: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(8, 0.42 * len(conds) + 1.5))
     ax.plot(S["coverage_naive_%"].values, y, "o", color=plots.S2, ms=7, label="naive Jacobian CI")
-    ax.plot(S["coverage_eff_%"].values, y, "o", color=plots.S1, ms=7, label="autocorrelation-corrected CI")
+    ax.plot(S["coverage_eff_%"].values, y, "o", color=plots.S1, ms=7, label="window-clustered sandwich CI")
     ax.axvline(95, color=plots.INK2, ls="--", lw=1)
     ax.set_xlim(0, 100)
     ax.set_yticks(y, [LABEL.get(c, c) for c in conds])
@@ -113,7 +113,7 @@ def _figures(S: pd.DataFrame, out: Path) -> None:
 def _markdown(S: pd.DataFrame, out: Path) -> None:
     md = ["# Phase A experiment grid", "",
           "One factor at a time around the baseline; a fresh hidden truth per seed. *Identifiable* = relative 95 % CI "
-          "(autocorrelation-corrected) < 100 % (delay: < ±5 ms). Coverage is over identifiable parameters.", "",
+          "(window-clustered sandwich) < 100 % (delay: < ±5 ms). Coverage is over identifiable parameters.", "",
           "| condition | seeds | data [s] | kp err | damping err | friction err | armature err | tau_max err | delay err "
           "| identifiable within ±10 % | ... or inside CI | coverage naive / corrected | held-out RMSE nominal → identified (oracle) [deg] |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
