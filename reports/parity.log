@@ -1,0 +1,8 @@
+[02:28:14] parity
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/parity/urdf_export.py:28: UserWarning: Gimbal lock detected. Setting third angle to zero since it is not possible to uniquely determine all angles.
+  return Rot.from_quat([x, y, z, w]).as_euler("xyz")  # URDF rpy = fixed-axis XYZ
+[parity] L1 {'pin_pos': 4.186977109895015e-16, 'pin_rot': 1.5367204526254573e-15, 'urdfimp_pos': 3.150135558742708e-16, 'urdfimp_rot': 1.5008496079085645e-15, 'n_configs': 1000, 'n_frames': 9, 'pass': True}
+[parity] L2 pass=True
+[parity] L3 mismatches=10
+[parity] L4 {'mujoco_implicitfast_0.5ms': {'0.05s': 0.08362371075177842, '0.1s': 0.15386203828766587, '0.25s': 1.189531500489342, '0.5s': 106.95492305132547, '1s': 3255.806436886392}, 'mujoco_implicitfast_2ms': {'0.05s': 0.3340694551021218, '0.1s': 0.6147277789119768, '0.25s': 4.877687135780809, '0.5s': 219.7997266704594, '1s': 1072.5497838794363}, 'pinocchio_rk4_0.1ms': {'0.05s': 1.3914926731402885e-14, '0.1s': 3.975693351829396e-14, '0.25s': 1.335832966214677e-13, '0.5s': 6.06849833223239e-12, '1s': 1.1400125755863313e-09}}
+[parity L5] re-identified pinocchio friction x[1.11 0.94 1.04 0.94 1.1 ] damping x[0.83 0.73 0.74 0.73 0.79]

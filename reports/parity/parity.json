@@ -1,0 +1,368 @@
+{
+ "L1": {
+  "pin_pos": 4.186977109895015e-16,
+  "pin_rot": 1.5367204526254573e-15,
+  "urdfimp_pos": 3.150135558742708e-16,
+  "urdfimp_rot": 1.5008496079085645e-15,
+  "n_configs": 1000,
+  "n_frames": 9,
+  "pass": true
+ },
+ "L2": {
+  "groups": {
+   "base": {
+    "members": [
+     "base"
+    ],
+    "mass_kg": 0.147,
+    "err_mass": 0.0,
+    "err_com": 0.0,
+    "err_inertia": 8.673617379884035e-19
+   },
+   "shoulder": {
+    "members": [
+     "shoulder"
+    ],
+    "mass_kg": 0.100006,
+    "err_mass": 0.0,
+    "err_com": 0.0,
+    "err_inertia": 5.421010862427522e-20
+   },
+   "upper_arm": {
+    "members": [
+     "upper_arm"
+    ],
+    "mass_kg": 0.103,
+    "err_mass": 0.0,
+    "err_com": 0.0,
+    "err_inertia": 1.0842021724855044e-18
+   },
+   "lower_arm": {
+    "members": [
+     "lower_arm"
+    ],
+    "mass_kg": 0.104,
+    "err_mass": 0.0,
+    "err_com": 2.798502021246082e-17,
+    "err_inertia": 1.0842021724855044e-18
+   },
+   "wrist": {
+    "members": [
+     "wrist"
+    ],
+    "mass_kg": 0.079,
+    "err_mass": 0.0,
+    "err_com": 4.2350103430679324e-17,
+    "err_inertia": 4.0657581468206416e-20
+   },
+   "gripper": {
+    "members": [
+     "gripper",
+     "camera_mount"
+    ],
+    "mass_kg": 0.10044399999999999,
+    "err_mass": 0.0,
+    "err_com": 3.1200931656938624e-17,
+    "err_inertia": 2.0328790734103208e-19
+   },
+   "moving_jaw_so101_v1": {
+    "members": [
+     "moving_jaw_so101_v1"
+    ],
+    "mass_kg": 0.012,
+    "err_mass": 0.0,
+    "err_com": 6.675340414782676e-17,
+    "err_inertia": 1.7787691892340307e-20
+   }
+  },
+  "max_group_err": {
+   "mass": 0.0,
+   "com": 6.675340414782676e-17,
+   "inertia": 1.0842021724855044e-18
+  },
+  "total_mass_mujoco": 0.64545,
+  "total_mass_pinocchio": 0.64545,
+  "total_mass_urdf_importer": 0.64545,
+  "M_maxabs_err_pin": 4.163336342344337e-17,
+  "g_maxabs_err_pin": 7.771561172376096e-16,
+  "M_maxabs_err_urdf_importer": 2.7755575615628914e-17,
+  "g_maxabs_err_urdf_importer": 6.106226635438361e-16,
+  "n_configs": 100,
+  "pass": true
+ },
+ "L3": {
+  "rows": [
+   {
+    "joint": "shoulder_pan",
+    "range_mj": [
+     -1.91986,
+     1.91986
+    ],
+    "range_pin": [
+     -1.91986,
+     1.91986
+    ],
+    "range_urdfimp": [
+     -1.91986,
+     1.91986
+    ],
+    "damping_mj": 0.6,
+    "damping_pin": 0.6,
+    "damping_urdfimp": 0.6,
+    "friction_mj": 0.052,
+    "friction_pin": 0.052,
+    "friction_urdfimp": 0.052,
+    "armature_mj": 0.028,
+    "armature_pin": 0.0,
+    "armature_urdfimp": 0.0,
+    "effort_pin": 2.94,
+    "tau_max_mj": 2.94,
+    "actuators_urdfimp": 0
+   },
+   {
+    "joint": "shoulder_lift",
+    "range_mj": [
+     -1.7453293,
+     1.7453293
+    ],
+    "range_pin": [
+     -1.7453293,
+     1.7453293
+    ],
+    "range_urdfimp": [
+     -1.7453293,
+     1.7453293
+    ],
+    "damping_mj": 0.5008592349762486,
+    "damping_pin": 0.5008592349762486,
+    "damping_urdfimp": 0.5008592349762486,
+    "friction_mj": 0.052,
+    "friction_pin": 0.052,
+    "friction_urdfimp": 0.052,
+    "armature_mj": 0.028725167401381885,
+    "armature_pin": 0.0,
+    "armature_urdfimp": 0.0,
+    "effort_pin": 3.756084629639554,
+    "tau_max_mj": 3.756084629639554,
+    "actuators_urdfimp": 0
+   },
+   {
+    "joint": "elbow_flex",
+    "range_mj": [
+     -1.69,
+     1.69
+    ],
+    "range_pin": [
+     -1.69,
+     1.69
+    ],
+    "range_urdfimp": [
+     -1.69,
+     1.69
+    ],
+    "damping_mj": 0.6194527498653042,
+    "damping_pin": 0.6194527498653042,
+    "damping_urdfimp": 0.6194527498653042,
+    "friction_mj": 0.052,
+    "friction_pin": 0.052,
+    "friction_urdfimp": 0.052,
+    "armature_mj": 0.03401956108920427,
+    "armature_pin": 0.0,
+    "armature_urdfimp": 0.0,
+    "effort_pin": 3.0732502552680803,
+    "tau_max_mj": 3.0732502552680803,
+    "actuators_urdfimp": 0
+   },
+   {
+    "joint": "wrist_flex",
+    "range_mj": [
+     -1.658063,
+     1.658063
+    ],
+    "range_pin": [
+     -1.658063,
+     1.658063
+    ],
+    "range_urdfimp": [
+     -1.658063,
+     1.658063
+    ],
+    "damping_mj": 0.5019763843910942,
+    "damping_pin": 0.5019763843910942,
+    "damping_urdfimp": 0.5019763843910942,
+    "friction_mj": 0.052,
+    "friction_pin": 0.052,
+    "friction_urdfimp": 0.052,
+    "armature_mj": 0.024230112608873876,
+    "armature_pin": 0.0,
+    "armature_urdfimp": 0.0,
+    "effort_pin": 1.5393578317534145,
+    "tau_max_mj": 1.5393578317534145,
+    "actuators_urdfimp": 0
+   },
+   {
+    "joint": "wrist_roll",
+    "range_mj": [
+     -2.7438473,
+     2.8412063
+    ],
+    "range_pin": [
+     -2.7438473,
+     2.8412063
+    ],
+    "range_urdfimp": [
+     -2.7438473,
+     2.8412063
+    ],
+    "damping_mj": 0.9738166851182886,
+    "damping_pin": 0.9738166851182886,
+    "damping_urdfimp": 0.9738166851182886,
+    "friction_mj": 0.052,
+    "friction_pin": 0.052,
+    "friction_urdfimp": 0.052,
+    "armature_mj": 0.04374098286915845,
+    "armature_pin": 0.0,
+    "armature_urdfimp": 0.0,
+    "effort_pin": 5.8576934820360576,
+    "tau_max_mj": 5.8576934820360576,
+    "actuators_urdfimp": 0
+   }
+  ],
+  "mismatches": [
+   "shoulder_pan.armature: mujoco 0.028 vs pin 0.0",
+   "shoulder_pan.armature: mujoco 0.028 vs urdfimp 0.0",
+   "shoulder_lift.armature: mujoco 0.028725 vs pin 0.0",
+   "shoulder_lift.armature: mujoco 0.028725 vs urdfimp 0.0",
+   "elbow_flex.armature: mujoco 0.03402 vs pin 0.0",
+   "elbow_flex.armature: mujoco 0.03402 vs urdfimp 0.0",
+   "wrist_flex.armature: mujoco 0.02423 vs pin 0.0",
+   "wrist_flex.armature: mujoco 0.02423 vs urdfimp 0.0",
+   "wrist_roll.armature: mujoco 0.043741 vs pin 0.0",
+   "wrist_roll.armature: mujoco 0.043741 vs urdfimp 0.0"
+  ],
+  "pass": false
+ },
+ "L4": {
+  "T_s": 1.0,
+  "q0_deg": [
+   20.0,
+   -29.999999999999996,
+   40.0,
+   29.999999999999996,
+   10.0,
+   0.0
+  ],
+  "pin_seconds": 0.11620664596557617,
+  "divergence_deg": {
+   "mujoco_implicitfast_0.5ms": {
+    "0.05s": 0.08362371075177842,
+    "0.1s": 0.15386203828766587,
+    "0.25s": 1.189531500489342,
+    "0.5s": 106.95492305132547,
+    "1s": 3255.806436886392
+   },
+   "mujoco_implicitfast_2ms": {
+    "0.05s": 0.3340694551021218,
+    "0.1s": 0.6147277789119768,
+    "0.25s": 4.877687135780809,
+    "0.5s": 219.7997266704594,
+    "1s": 1072.5497838794363
+   },
+   "pinocchio_rk4_0.1ms": {
+    "0.05s": 1.3914926731402885e-14,
+    "0.1s": 3.975693351829396e-14,
+    "0.25s": 1.335832966214677e-13,
+    "0.5s": 6.06849833223239e-12,
+    "1s": 1.1400125755863313e-09
+   }
+  },
+  "note": "free fall of an undamped 6-link chain is chaotic: divergence from any numerical difference grows exponentially, so the meaningful numbers are the short horizons"
+ },
+ "L5": {
+  "naive": {
+   "pickplace_s106_v1.6": {
+    "rmse_vs_mujoco_deg": 0.013125201123414648,
+    "rmse_vs_measured_deg": 0.3256195400227837,
+    "mujoco_rmse_vs_measured_deg": 0.32647662543416756
+   },
+   "pickplace_s106_v1": {
+    "rmse_vs_mujoco_deg": 0.008581139270463684,
+    "rmse_vs_measured_deg": 0.3011224968247155,
+    "mujoco_rmse_vs_measured_deg": 0.3011592502089246
+   }
+  },
+  "reidentified": {
+   "pickplace_s106_v1.6": {
+    "rmse_vs_mujoco_deg": 0.005416702929163711,
+    "rmse_vs_measured_deg": 0.3266743310641346
+   },
+   "pickplace_s106_v1": {
+    "rmse_vs_mujoco_deg": 0.0044894847195835344,
+    "rmse_vs_measured_deg": 0.3011439154419526
+   }
+  },
+  "reident_scales": {
+   "friction": [
+    1.1050569431790396,
+    0.9422074361391395,
+    1.0447877120906128,
+    0.9386308069513141,
+    1.1036444646791914
+   ],
+   "damping": [
+    0.8339038187991193,
+    0.728899628883625,
+    0.7373416926968924,
+    0.7311789986986544,
+    0.7890656067556845
+   ],
+   "seconds": 78.83473372459412,
+   "cost0": 0.0924744094322878,
+   "cost": 0.046142557860669856
+  }
+ },
+ "physx_naive_params": {
+  "shoulder_pan": {
+   "stiffness": 198.3649396501639,
+   "damping": 3.331,
+   "max_force": 2.94,
+   "friction": 0.052,
+   "armature": 0.028,
+   "stiffness_per_deg": 3.462121317415209
+  },
+  "shoulder_lift": {
+   "stiffness": 415.5621628299611,
+   "damping": 3.2318592349762483,
+   "max_force": 3.756084629639554,
+   "friction": 0.052,
+   "armature": 0.028725167401381885,
+   "stiffness_per_deg": 7.252927988091618
+  },
+  "elbow_flex": {
+   "stiffness": 406.84809160426187,
+   "damping": 3.350452749865304,
+   "max_force": 3.0732502552680803,
+   "friction": 0.052,
+   "armature": 0.03401956108920427,
+   "stiffness_per_deg": 7.100838753949868
+  },
+  "wrist_flex": {
+   "stiffness": 374.3738509301596,
+   "damping": 3.232976384391094,
+   "max_force": 1.5393578317534145,
+   "friction": 0.052,
+   "armature": 0.024230112608873876,
+   "stiffness_per_deg": 6.534056332101721
+  },
+  "wrist_roll": {
+   "stiffness": 489.0137212615164,
+   "damping": 3.7048166851182884,
+   "max_force": 5.8576934820360576,
+   "friction": 0.052,
+   "armature": 0.04374098286915845,
+   "stiffness_per_deg": 8.53489952344326
+  },
+  "action_delay_s": 0.013343399098712724
+ },
+ "seconds": 84.6690742969513
+}

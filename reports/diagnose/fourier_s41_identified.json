@@ -1,0 +1,82 @@
+{
+ "traj": "fourier_s41",
+ "family": "fourier",
+ "per_joint": {
+  "shoulder_pan": {
+   "rmse_deg": 0.36962024020231915,
+   "mean_deg": 0.0012382672493448563,
+   "coulomb_signature_deg": -0.012603931409959307,
+   "reversal_abs_deg": 0.31915246293059435,
+   "midstroke_abs_deg": 0.09372877792927127,
+   "acf_lag1": 0.5307624417220123,
+   "acf_lag10": -0.4445948552143868,
+   "frac_acf_outside_white_band": 1.0,
+   "corr_with_temperature": 0.011989717071783817,
+   "spectral_peak_hz": 16.408834714725522,
+   "spectral_peak_power_frac": 0.7732114233716744
+  },
+  "shoulder_lift": {
+   "rmse_deg": 0.20731081534660023,
+   "mean_deg": -0.015484587146210135,
+   "coulomb_signature_deg": 0.019785892096649393,
+   "reversal_abs_deg": 0.16778050389332197,
+   "midstroke_abs_deg": 0.08997728382624538,
+   "acf_lag1": 0.2002556511101248,
+   "acf_lag10": -0.11436635380564006,
+   "frac_acf_outside_white_band": 0.8163265306122449,
+   "corr_with_temperature": 0.017424924642730603,
+   "spectral_peak_hz": 17.190207796379116,
+   "spectral_peak_power_frac": 0.33151376633022017
+  },
+  "elbow_flex": {
+   "rmse_deg": 0.273333106846775,
+   "mean_deg": -0.03727074813098239,
+   "coulomb_signature_deg": 0.014595296548877644,
+   "reversal_abs_deg": 0.23782478593590806,
+   "midstroke_abs_deg": 0.06546411973019527,
+   "acf_lag1": 0.36142466830685777,
+   "acf_lag10": -0.11624157324961892,
+   "frac_acf_outside_white_band": 0.9591836734693877,
+   "corr_with_temperature": -0.03391694800831209,
+   "spectral_peak_hz": 17.190207796379116,
+   "spectral_peak_power_frac": 0.5738329772682141
+  },
+  "wrist_flex": {
+   "rmse_deg": 0.374435196366649,
+   "mean_deg": -0.03421677481026224,
+   "coulomb_signature_deg": -0.022739424906364308,
+   "reversal_abs_deg": 0.3288964413540633,
+   "midstroke_abs_deg": 0.06881610604166298,
+   "acf_lag1": 0.37741105728147756,
+   "acf_lag10": -0.09585180487871518,
+   "frac_acf_outside_white_band": 0.9591836734693877,
+   "corr_with_temperature": 0.0013667425301547146,
+   "spectral_peak_hz": 17.190207796379116,
+   "spectral_peak_power_frac": 0.5828378099382063
+  },
+  "wrist_roll": {
+   "rmse_deg": 0.2534345039154068,
+   "mean_deg": -0.026307811280258456,
+   "coulomb_signature_deg": 0.013779516520273746,
+   "reversal_abs_deg": 0.19449422408223727,
+   "midstroke_abs_deg": 0.14080552397431315,
+   "acf_lag1": -0.08570380601309985,
+   "acf_lag10": -0.09427691925446632,
+   "frac_acf_outside_white_band": 0.6122448979591837,
+   "corr_with_temperature": 0.0032889655288264497,
+   "spectral_peak_hz": 16.799521255552317,
+   "spectral_peak_power_frac": 0.16446490936601882
+  }
+ },
+ "worst_joint": "wrist_flex",
+ "flags": [
+  "shoulder_pan: error concentrates after velocity reversals (0.319 vs 0.094 deg) -> backlash / stiction",
+  "shoulder_pan: 77% of residual power within \u00b11 Hz of 16.4 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)",
+  "shoulder_lift: error concentrates after velocity reversals (0.168 vs 0.090 deg) -> backlash / stiction",
+  "shoulder_lift: 33% of residual power within \u00b11 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)",
+  "elbow_flex: error concentrates after velocity reversals (0.238 vs 0.065 deg) -> backlash / stiction",
+  "elbow_flex: 57% of residual power within \u00b11 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)",
+  "wrist_flex: error concentrates after velocity reversals (0.329 vs 0.069 deg) -> backlash / stiction",
+  "wrist_flex: 58% of residual power within \u00b11 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "robo-harmonize/0.1-compatible",
+ "embodiment": "so101",
+ "name": "sweep_wrist_flex",
+ "trajectory_family": "sweep",
+ "session_id": "S1",
+ "amplitude_level": 1.0,
+ "payload_kg": 0.0,
+ "meta": {
+  "joint": 3
+ }
+}

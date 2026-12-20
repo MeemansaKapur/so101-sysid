@@ -1,0 +1,114 @@
+[02:29:42] grid
+[grid] inverse_crime    seed 1: fit 44s, val RMSE id 0.001 oracle 0.000 nominal 0.153
+[grid] inverse_crime    seed 2: fit 96s, val RMSE id 0.000 oracle 0.000 nominal 0.219
+[grid] inverse_crime    seed 3: fit 77s, val RMSE id 0.001 oracle 0.000 nominal 0.175
+[grid] inverse_crime    seed 4: fit 78s, val RMSE id 0.000 oracle 0.000 nominal 0.148
+[grid] inverse_crime    seed 5: fit 122s, val RMSE id 0.001 oracle 0.000 nominal 0.199
+[grid] noise0_unmod     seed 1: fit 77s, val RMSE id 0.314 oracle 0.313 nominal 0.358
+[grid] noise0_unmod     seed 2: fit 58s, val RMSE id 0.316 oracle 0.317 nominal 0.393
+[grid] noise0_unmod     seed 3: fit 78s, val RMSE id 0.396 oracle 0.397 nominal 0.442
+[grid] noise0_unmod     seed 4: fit 84s, val RMSE id 0.256 oracle 0.253 nominal 0.302
+[grid] noise0_unmod     seed 5: fit 74s, val RMSE id 0.324 oracle 0.325 nominal 0.392
+[grid] baseline         seed 1: fit 65s, val RMSE id 0.317 oracle 0.317 nominal 0.361
+[grid] baseline         seed 2: fit 85s, val RMSE id 0.320 oracle 0.321 nominal 0.396
+[grid] baseline         seed 3: fit 59s, val RMSE id 0.399 oracle 0.400 nominal 0.444
+[grid] baseline         seed 4: fit 68s, val RMSE id 0.259 oracle 0.258 nominal 0.306
+[grid] baseline         seed 5: fit 75s, val RMSE id 0.328 oracle 0.329 nominal 0.396
+[grid] noise3_unmod     seed 1: fit 92s, val RMSE id 0.340 oracle 0.340 nominal 0.383
+[grid] noise3_unmod     seed 2: fit 92s, val RMSE id 0.345 oracle 0.345 nominal 0.417
+[grid] noise3_unmod     seed 3: fit 73s, val RMSE id 0.418 oracle 0.419 nominal 0.462
+[grid] noise3_unmod     seed 4: fit 100s, val RMSE id 0.286 oracle 0.285 nominal 0.329
+[grid] noise3_unmod     seed 5: fit 60s, val RMSE id 0.350 oracle 0.352 nominal 0.416
+[grid] noise1_nounmod   seed 1: fit 82s, val RMSE id 0.051 oracle 0.051 nominal 0.162
+[grid] noise1_nounmod   seed 2: fit 71s, val RMSE id 0.051 oracle 0.051 nominal 0.225
+[grid] noise1_nounmod   seed 3: fit 53s, val RMSE id 0.051 oracle 0.051 nominal 0.183
+[grid] noise1_nounmod   seed 4: fit 51s, val RMSE id 0.050 oracle 0.050 nominal 0.156
+[grid] noise1_nounmod   seed 5: fit 67s, val RMSE id 0.050 oracle 0.050 nominal 0.205
+[grid] len30s           seed 1: fit 30s, val RMSE id 0.326 oracle 0.317 nominal 0.361
+[grid] len30s           seed 2: fit 25s, val RMSE id 0.331 oracle 0.321 nominal 0.396
+[grid] len30s           seed 3: fit 25s, val RMSE id 0.400 oracle 0.400 nominal 0.444
+[grid] len30s           seed 4: fit 31s, val RMSE id 0.272 oracle 0.258 nominal 0.306
+[grid] len30s           seed 5: fit 39s, val RMSE id 0.337 oracle 0.329 nominal 0.396
+[grid] len8min          seed 1: fit 368s, val RMSE id 0.315 oracle 0.317 nominal 0.361
+[grid] len8min          seed 2: fit 269s, val RMSE id 0.319 oracle 0.321 nominal 0.396
+[grid] len8min          seed 3: fit 235s, val RMSE id 0.400 oracle 0.400 nominal 0.444
+[grid] len8min          seed 4: fit 323s, val RMSE id 0.256 oracle 0.258 nominal 0.306
+[grid] len8min          seed 5: fit 14176s, val RMSE id 0.327 oracle 0.329 nominal 0.396
+[grid] exc_steps        seed 1: fit 11021s, val RMSE id 0.316 oracle 0.317 nominal 0.361
+[grid] exc_steps        seed 2: fit 69s, val RMSE id 0.322 oracle 0.321 nominal 0.396
+[grid] exc_steps        seed 3: fit 73s, val RMSE id 0.400 oracle 0.400 nominal 0.444
+[grid] exc_steps        seed 4: fit 100s, val RMSE id 0.258 oracle 0.258 nominal 0.306
+[grid] exc_steps        seed 5: fit 92s, val RMSE id 0.329 oracle 0.329 nominal 0.396
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_chirps       seed 1: fit 71s, val RMSE id 0.315 oracle 0.317 nominal 0.361
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_chirps       seed 2: fit 79s, val RMSE id 0.320 oracle 0.321 nominal 0.396
+[grid] exc_chirps       seed 3: fit 76s, val RMSE id 0.397 oracle 0.400 nominal 0.444
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_chirps       seed 4: fit 100s, val RMSE id 0.255 oracle 0.258 nominal 0.306
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_chirps       seed 5: fit 87s, val RMSE id 0.326 oracle 0.329 nominal 0.396
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_fourier      seed 1: fit 36s, val RMSE id 0.316 oracle 0.317 nominal 0.361
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_fourier      seed 2: fit 43s, val RMSE id 0.318 oracle 0.321 nominal 0.396
+[grid] exc_fourier      seed 3: fit 42s, val RMSE id 0.398 oracle 0.400 nominal 0.444
+[grid] exc_fourier      seed 4: fit 40s, val RMSE id 0.255 oracle 0.258 nominal 0.306
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_fourier      seed 5: fit 46s, val RMSE id 0.325 oracle 0.329 nominal 0.396
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_fourier_opt  seed 1: fit 40s, val RMSE id 0.327 oracle 0.317 nominal 0.361
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/grid.py:88: RuntimeWarning: overflow encountered in exp
+  "rel_ci95": r["rel_ci95"], "rel_ci95_eff": float(np.exp(1.96 * idf.se_x_eff[i]) - 1)
+[grid] exc_fourier_opt  seed 2: fit 40s, val RMSE id 0.318 oracle 0.321 nominal 0.396
+[grid] exc_fourier_opt  seed 3: fit 30s, val RMSE id 0.401 oracle 0.400 nominal 0.444
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/params.py:164: RuntimeWarning: overflow encountered in exp
+  p.set(name, v0 * np.exp(x[i]) if kind in POSITIVE_KINDS else v0 + x[i] * LINEAR_SCALE[kind])
+/Users/meema/Desktop/project2MIKO/so101-sysid/src/sysid/identifiability.py:116: RuntimeWarning: overflow encountered in exp
+  ident.rel_ci95[i] = (np.exp(Z95 * se[i]) - 1) if space.is_log(i) else Z95 * se[i] * LINEAR_SCALE[space.kinds[i]]
+[grid] exc_fourier_opt  seed 4: fit 44s, val RMSE id 0.255 oracle 0.258 nominal 0.306
+[grid] exc_fourier_opt  seed 5: fit 74s, val RMSE id 0.328 oracle 0.329 nominal 0.396

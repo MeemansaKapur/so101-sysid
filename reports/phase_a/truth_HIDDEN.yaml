@@ -1,0 +1,90 @@
+note: Phase A hidden ground truth; read only by evaluation, never by the identifier.
+seed: 0
+params:
+  kp:
+    shoulder_pan: 994.1947673694199
+    shoulder_lift: 907.5281567669325
+    elbow_flex: 1051.9642950502648
+    wrist_flex: 740.2071259210488
+    wrist_roll: 707.5428012854554
+  kv:
+    shoulder_pan: 2.731
+    shoulder_lift: 2.731
+    elbow_flex: 2.731
+    wrist_flex: 2.731
+    wrist_roll: 2.731
+  damping:
+    shoulder_pan: 0.77848457004405
+    shoulder_lift: 0.5365738468321761
+    elbow_flex: 0.54969112940091
+    wrist_flex: 0.7586852961905917
+    wrist_roll: 0.4471310652841158
+  frictionloss:
+    shoulder_pan: 0.03961840673725903
+    shoulder_lift: 0.08788331262642321
+    elbow_flex: 0.03899972005570027
+    wrist_flex: 0.034004839697471693
+    wrist_roll: 0.03890875011274612
+  armature:
+    shoulder_pan: 0.03138559573074936
+    shoulder_lift: 0.02339507585538937
+    elbow_flex: 0.02062241415033546
+    wrist_flex: 0.03128950623517764
+    wrist_roll: 0.018767665823397135
+  tau_max:
+    shoulder_pan: 2.310568800777734
+    shoulder_lift: 3.637257165025227
+    elbow_flex: 2.5571193080583576
+    wrist_flex: 2.2613069262158896
+    wrist_roll: 2.6690317666059813
+  q0_offset:
+    shoulder_pan: 0.011535078040602331
+    shoulder_lift: -0.009424787155342127
+    elbow_flex: 0.024917626023939425
+    wrist_flex: -0.02505643719572964
+    wrist_roll: -0.009510379276201143
+  delay_s: 0.015923480207833608
+different_day:
+  kp:
+    shoulder_pan: 944.4850290009489
+    shoulder_lift: 862.1517489285858
+    elbow_flex: 999.3660802977515
+    wrist_flex: 703.1967696249964
+    wrist_roll: 672.1656612211826
+  kv:
+    shoulder_pan: 2.731
+    shoulder_lift: 2.731
+    elbow_flex: 2.731
+    wrist_flex: 2.731
+    wrist_roll: 2.731
+  damping:
+    shoulder_pan: 0.7162058044405261
+    shoulder_lift: 0.49364793908560206
+    elbow_flex: 0.5057158390488372
+    wrist_flex: 0.6979904724953444
+    wrist_roll: 0.41136058006138654
+  frictionloss:
+    shoulder_pan: 0.03367564572667018
+    shoulder_lift: 0.07470081573245972
+    elbow_flex: 0.03314976204734523
+    wrist_flex: 0.02890411374285094
+    wrist_roll: 0.0330724375958342
+  armature:
+    shoulder_pan: 0.03138559573074936
+    shoulder_lift: 0.02339507585538937
+    elbow_flex: 0.02062241415033546
+    wrist_flex: 0.03128950623517764
+    wrist_roll: 0.018767665823397135
+  tau_max:
+    shoulder_pan: 2.195040360738847
+    shoulder_lift: 3.4553943067739654
+    elbow_flex: 2.4292633426554398
+    wrist_flex: 2.148241579905095
+    wrist_roll: 2.535580178275682
+  q0_offset:
+    shoulder_pan: 0.011535078040602331
+    shoulder_lift: -0.009424787155342127
+    elbow_flex: 0.024917626023939425
+    wrist_flex: -0.02505643719572964
+    wrist_roll: -0.009510379276201143
+  delay_s: 0.01692348020783361

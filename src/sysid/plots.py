@@ -140,7 +140,8 @@ def model_bars(summary, path: str, metric: str, ylabel: str, title: str) -> None
     ax.set_xticks(range(len(sets)), sets)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    ax.legend(ncol=len(models), fontsize=8, loc="upper left")
+    ax.set_ylim(0, np.nanmax(summary[metric].values) * 1.15)
+    ax.legend(ncol=len(models), fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.12))
     _save(fig, path)
 
 

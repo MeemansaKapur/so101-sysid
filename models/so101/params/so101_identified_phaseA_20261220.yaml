@@ -1,0 +1,228 @@
+meta:
+  date: '2026-12-20'
+  code_git_sha: 73f6c09
+  phase: A (sim-to-sim)
+  truth_seed: 0
+  data_sessions:
+  - S1
+  training_trajectories:
+  - small_steps_shoulder_pan
+  - large_steps_shoulder_pan
+  - chirp_shoulder_pan
+  - sweep_shoulder_pan
+  - small_steps_shoulder_lift
+  - large_steps_shoulder_lift
+  - chirp_shoulder_lift
+  - sweep_shoulder_lift
+  - small_steps_elbow_flex
+  - large_steps_elbow_flex
+  - chirp_elbow_flex
+  - sweep_elbow_flex
+  - small_steps_wrist_flex
+  - large_steps_wrist_flex
+  - chirp_wrist_flex
+  - sweep_wrist_flex
+  - small_steps_wrist_roll
+  - large_steps_wrist_roll
+  - chirp_wrist_roll
+  - sweep_wrist_roll
+  - fourier_s1
+  - fourier_s2
+  - fourier_s3
+  - holds_s7
+  pruning_rule: ci_only
+  pruned:
+  - - damping[shoulder_pan]
+    - rel. 95% CI 324% > 100%
+  - - frictionloss[shoulder_pan]
+    - rel. 95% CI 767008833703% > 100%
+  - - armature[shoulder_pan]
+    - rel. 95% CI 459% > 100%
+  - - tau_max[shoulder_pan]
+    - rel. 95% CI 325% > 100%
+  - - frictionloss[shoulder_lift]
+    - rel. 95% CI 1759148878297293127680% > 100%
+  - - frictionloss[elbow_flex]
+    - rel. 95% CI 930495283145384832% > 100%
+  - - frictionloss[wrist_flex]
+    - rel. 95% CI 100379% > 100%
+  - - frictionloss[wrist_roll]
+    - rel. 95% CI 49045355% > 100%
+  q0_offset_source: static calibration, base tag, 20 poses
+  ci_method: window-clustered sandwich covariance of the OE residuals
+  bootstrap_ci95:
+    kp[shoulder_pan]:
+    - 180.6604885562499
+    - 233.8203235011733
+    kp[shoulder_lift]:
+    - 341.2767655089769
+    - 470.3862364069386
+    damping[shoulder_lift]:
+    - 0.436421736911187
+    - 0.6229873366616704
+    armature[shoulder_lift]:
+    - 0.023846983323582423
+    - 0.036647608195951496
+    tau_max[shoulder_lift]:
+    - 3.354585643582298
+    - 4.543470994678838
+    kp[elbow_flex]:
+    - 350.715661717278
+    - 470.2247734345919
+    damping[elbow_flex]:
+    - 0.4989585730793201
+    - 0.6662292142987326
+    armature[elbow_flex]:
+    - 0.026328387134497665
+    - 0.03679093711258152
+    tau_max[elbow_flex]:
+    - 2.504053396247381
+    - 3.2860839990835427
+    kp[wrist_flex]:
+    - 315.15293856163703
+    - 426.28229489669445
+    damping[wrist_flex]:
+    - 0.37388242172030106
+    - 0.6578694275983276
+    armature[wrist_flex]:
+    - 0.018198926472820624
+    - 0.032391086411497676
+    tau_max[wrist_flex]:
+    - 1.1573238045907173
+    - 2.0111966220242428
+    kp[wrist_roll]:
+    - 397.4349968663141
+    - 567.8843549722715
+    damping[wrist_roll]:
+    - 0.7415970647301294
+    - 0.975202477483938
+    armature[wrist_roll]:
+    - 0.03687526102982852
+    - 0.04519784627780846
+    tau_max[wrist_roll]:
+    - 4.610243494757587
+    - 5.957296632099083
+    delay_s:
+    - 0.012044550930287858
+    - 0.01468919879885562
+  lambda_prior: 1.0
+  sim_dt: 0.0005
+  integrator: implicitfast
+params:
+  kp:
+    shoulder_pan: 198.3649396501639
+    shoulder_lift: 415.5621628299611
+    elbow_flex: 406.84809160426187
+    wrist_flex: 374.3738509301596
+    wrist_roll: 489.0137212615164
+  kv:
+    shoulder_pan: 2.731
+    shoulder_lift: 2.731
+    elbow_flex: 2.731
+    wrist_flex: 2.731
+    wrist_roll: 2.731
+  damping:
+    shoulder_pan: 0.6
+    shoulder_lift: 0.5008592349762486
+    elbow_flex: 0.6194527498653042
+    wrist_flex: 0.5019763843910942
+    wrist_roll: 0.9738166851182886
+  frictionloss:
+    shoulder_pan: 0.052
+    shoulder_lift: 0.052
+    elbow_flex: 0.052
+    wrist_flex: 0.052
+    wrist_roll: 0.052
+  armature:
+    shoulder_pan: 0.028
+    shoulder_lift: 0.028725167401381885
+    elbow_flex: 0.03401956108920427
+    wrist_flex: 0.024230112608873876
+    wrist_roll: 0.04374098286915845
+  tau_max:
+    shoulder_pan: 2.94
+    shoulder_lift: 3.756084629639554
+    elbow_flex: 3.0732502552680803
+    wrist_flex: 1.5393578317534145
+    wrist_roll: 5.8576934820360576
+  q0_offset:
+    shoulder_pan: 0.010963492875665608
+    shoulder_lift: -0.009548617407393151
+    elbow_flex: 0.029039091089517972
+    wrist_flex: -0.03261563040239501
+    wrist_roll: -0.0110537797683394
+  delay_s: 0.013343399098712724
+free_parameters:
+- kp[shoulder_pan]
+- kp[shoulder_lift]
+- damping[shoulder_lift]
+- armature[shoulder_lift]
+- tau_max[shoulder_lift]
+- kp[elbow_flex]
+- damping[elbow_flex]
+- armature[elbow_flex]
+- tau_max[elbow_flex]
+- kp[wrist_flex]
+- damping[wrist_flex]
+- armature[wrist_flex]
+- tau_max[wrist_flex]
+- kp[wrist_roll]
+- damping[wrist_roll]
+- armature[wrist_roll]
+- tau_max[wrist_roll]
+- delay_s
+ci95:
+  kp[shoulder_pan]:
+  - 145.20528166089932
+  - 270.9863500303303
+  kp[shoulder_lift]:
+  - 347.44656567236575
+  - 497.0315675497558
+  damping[shoulder_lift]:
+  - 0.3683755686437443
+  - 0.6809897143412339
+  armature[shoulder_lift]:
+  - 0.020354821724938358
+  - 0.04053758138429048
+  tau_max[shoulder_lift]:
+  - 2.902331927439868
+  - 4.860978033432326
+  kp[elbow_flex]:
+  - 348.95320525368504
+  - 474.34832851497885
+  damping[elbow_flex]:
+  - 0.47005461116568364
+  - 0.8163343156321761
+  armature[elbow_flex]:
+  - 0.024836530442253923
+  - 0.046597915090956364
+  tau_max[elbow_flex]:
+  - 2.3607490331793026
+  - 4.000792544553365
+  kp[wrist_flex]:
+  - 324.44459025435043
+  - 431.9867998119535
+  damping[wrist_flex]:
+  - 0.34644257581874216
+  - 0.7273363843657338
+  armature[wrist_flex]:
+  - 0.016496762246259632
+  - 0.03558870209042527
+  tau_max[wrist_flex]:
+  - 1.0686327201043377
+  - 2.2174340066521743
+  kp[wrist_roll]:
+  - 391.67422445517764
+  - 610.5441835358816
+  damping[wrist_roll]:
+  - 0.6149823432722835
+  - 1.5420262818747361
+  armature[wrist_roll]:
+  - 0.029929711518167576
+  - 0.06392556043176831
+  tau_max[wrist_roll]:
+  - 3.8569825797178936
+  - 8.89622190930336
+  delay_s:
+  - 0.012149893914965971
+  - 0.01453690428245948

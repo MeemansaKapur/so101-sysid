@@ -81,12 +81,16 @@ the residuals ring at the servo's ~26 Hz and the ACF sum cancels. It was replace
 unit-tested (`tests/test_identifiability.py`: naive coverage < 60 %, sandwich 88–99 % on a clustered
 linear model).
 **Pruning.** The context proposed "rel. CI > 100 % **or** |corr| > 0.95". Measured on S1-val
-(same-day held-out tasks): none / CI-only / CI + |corr| > 0.995 / CI + |corr| > 0.95 give held-out RMSE
-0.3128 / 0.3128 / 0.3128 / 0.3129°, so prediction is insensitive to the rule. The rule used is
+(same-day held-out tasks) in the final run: none / CI-only / CI + |corr| > 0.995 / CI + |corr| > 0.95 give
+held-out RMSE 0.3127 / 0.3157 / 0.3157 / 0.3161° (first run: 0.3128 / 0.3128 / 0.3128 / 0.3129°). The
+spread is ≤ 1 %, so prediction is insensitive to the rule. The rule used is
 **CI-only**: fix to nominal only the parameters the data cannot determine individually. Correlated pairs
 are still determined jointly, and fixing one of them to nominal would only move its error into the
 reported value. The comparison is re-run and recorded on every headline run
-(`summary.json → pruning_selection`). S2 is never used for this.
+(`summary.json → pruning_selection`); CI-only is overridden only if it is > 2 % worse than the best rule.
+S2 is never used for this. In the final run CI-only fixed 8 parameters: all five frictionloss values and,
+because pan is down-weighted by its backlash wander (D-09b), pan's damping, armature and tau_max
+(rel. CI 324–459 %).
 
 ## D-09b Noise weights from all-joints-static segments *(changed during build)*
 The first estimator used segments where only joint j was commanded still. Other joints moving then
@@ -100,8 +104,8 @@ repeatable, so down-weighting those joints is correct, but it is *process* noise
 20 static poses, tag pose on the gripper (σ = 1 mm, 0.5°), fit q0 offsets by FK. *Finding:* with
 camera-only observations (unknown camera→base transform) the **shoulder_pan offset is structurally
 unobservable**: a pan offset is a rotation of the whole arm about base z, which the unknown camera yaw
-absorbs (zero singular value; pan error 3.7° in the demo). A second tag on the base removes the symmetry
-(all offsets within their 95 % CI).
+absorbs (zero singular value; pan error 3.7° in the demo). A second tag on the base removes the symmetry:
+errors 0.03 / 0.01 / 0.24 / 0.43 / 0.09°, four of five inside their 95 % CI (wrist_flex 0.43° vs ±0.37°).
 
 ## D-11 Data splits by session and trajectory; S2 never used for decisions
 S1-train (excitation mix), S1-val (task-like pick-and-place at 0.6×/1×/1.6× speed; model selection only),
@@ -132,3 +136,17 @@ Python ≥ 3.12.x skips `.pth` files with the UF_HIDDEN flag, and this machine r
 `.venv` (cloud-synced Desktop). It breaks the editable install and pinocchio's `cmeel` hook. Workaround:
 `src/sitecustomize.py` processes hidden `.pth` files; every command runs with `PYTHONPATH=src`
 (Makefile).
+
+## D-16 Diagnostics: limit-cycle detector *(changed during build)*
+The first `diagnose` page for the identified model said "no flags", although its residual autocorrelation
+plainly oscillated. Added a spectral-peak check: > 25 % of residual power within ±1 Hz of a peak above 5 Hz
+(above the commanded-motion band) = a limit cycle the model lacks. Without the 5 Hz floor it fired falsely
+on the nominal model's 1.2–1.6 Hz motion-band errors. Now: nominal → friction/timing flags + limit cycle;
+identified → friction/timing flags gone, only the ~17 Hz limit cycle and reversal (backlash) errors remain,
+which are exactly the effects hidden in the truth simulator.
+
+## D-17 Compute
+The headline (8 min of training data at 0.5 ms, 4-start stage 2, four pruning variants, 5 × 909-eval CMA-ES,
+20 bootstrap refits) took 4 589 s on the first run and 26 769 s on the final run on a 10-core Apple M4. The
+slow final run is unexplained (no sleep events in the power log; probably thermal/background throttling
+overnight), so these wall times are not a benchmark. The grid (55 fits) and the rest of the chain followed.

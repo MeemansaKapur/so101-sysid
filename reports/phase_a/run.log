@@ -1,0 +1,72 @@
+[19:01:54] phase-a
+[calib] offset error (deg) base_tag [-0.033 -0.007  0.236 -0.433 -0.088]; camera_only [ 3.663  0.22  -0.515  0.41  -0.123]
+[data] generated 47 trajectories (743 s) in 24 s
+[validate] 47 files, 0 failed validation
+[stage0] noise sigma (deg) = [0.3502 0.0524 0.0539 0.0565 0.2321]
+[stage1] xcorr delay init = 20.7 ms
+[stage2] shoulder_pan  cost   281002.5 ->     5504.2  (89 fev, 8.1s, 4 start(s)) delay 21.0 ms
+[stage2] shoulder_lift cost  4550315.4 ->   103651.3  (146 fev, 11.7s, 4 start(s)) delay 16.9 ms
+[stage2] elbow_flex    cost  3058519.6 ->   138934.3  (140 fev, 11.6s, 4 start(s)) delay 18.0 ms
+[stage2] wrist_flex    cost  2019888.5 ->    38511.8  (140 fev, 11.2s, 4 start(s)) delay 15.6 ms
+[stage2] wrist_roll    cost    15198.7 ->     4859.9  (152 fev, 12.2s, 4 start(s)) delay 16.9 ms
+[stage3] joint fit cost 1315363.5 -> 1257094.5 (306 fev, 168.0s), 328 windows, 47113 samples
+[select] none           free=26 S1-val RMSE 0.3127 deg
+[stage4] pruned 8 params (rel CI > 1, |corr| > 1.01); refit cost 1307141.1 (53.3s)
+         fixed damping[shoulder_pan]: rel. 95% CI 324% > 100%
+         fixed frictionloss[shoulder_pan]: rel. 95% CI 767008833703% > 100%
+         fixed armature[shoulder_pan]: rel. 95% CI 459% > 100%
+         fixed tau_max[shoulder_pan]: rel. 95% CI 325% > 100%
+         fixed frictionloss[shoulder_lift]: rel. 95% CI 1759148878297293127680% > 100%
+         fixed frictionloss[elbow_flex]: rel. 95% CI 930495283145384832% > 100%
+         fixed frictionloss[wrist_flex]: rel. 95% CI 100379% > 100%
+         fixed frictionloss[wrist_roll]: rel. 95% CI 49045355% > 100%
+[select] ci_only        free=18 S1-val RMSE 0.3157 deg
+[stage4] pruned 8 params (rel CI > 1, |corr| > 0.995); refit cost 1307141.1 (51.1s)
+         fixed damping[shoulder_pan]: rel. 95% CI 324% > 100%
+         fixed frictionloss[shoulder_pan]: rel. 95% CI 767008833703% > 100%
+         fixed armature[shoulder_pan]: rel. 95% CI 459% > 100%
+         fixed tau_max[shoulder_pan]: rel. 95% CI 325% > 100%
+         fixed frictionloss[shoulder_lift]: rel. 95% CI 1759148878297293127680% > 100%
+         fixed frictionloss[elbow_flex]: rel. 95% CI 930495283145384832% > 100%
+         fixed frictionloss[wrist_flex]: rel. 95% CI 100379% > 100%
+         fixed frictionloss[wrist_roll]: rel. 95% CI 49045355% > 100%
+[select] ci+corr0.995   free=18 S1-val RMSE 0.3157 deg
+[stage4] pruned 11 params (rel CI > 1, |corr| > 0.95); refit cost 1309402.5 (3087.2s)
+         fixed damping[shoulder_pan]: rel. 95% CI 324% > 100%
+         fixed frictionloss[shoulder_pan]: rel. 95% CI 767008833703% > 100%
+         fixed armature[shoulder_pan]: rel. 95% CI 459% > 100%
+         fixed tau_max[shoulder_pan]: rel. 95% CI 325% > 100%
+         fixed frictionloss[shoulder_lift]: rel. 95% CI 1759148878297293127680% > 100%
+         fixed frictionloss[elbow_flex]: rel. 95% CI 930495283145384832% > 100%
+         fixed frictionloss[wrist_flex]: rel. 95% CI 100379% > 100%
+         fixed frictionloss[wrist_roll]: rel. 95% CI 49045355% > 100%
+         fixed armature[shoulder_lift]: |corr| with tau_max[shoulder_lift] = 0.985
+         fixed damping[wrist_roll]: |corr| with armature[wrist_roll] = 0.987
+         fixed tau_max[wrist_roll]: |corr| with armature[wrist_roll] = 0.995
+[select] ci+corr0.95    free=15 S1-val RMSE 0.3161 deg
+[select] pruning rule used: ci_only (S1-val RMSE spread across rules 0.3127-0.3161 deg)
+[cma] shoulder_pan  trf     5504.2  cma     5445.4  (909 evals)
+[cma] shoulder_lift trf   103642.7  cma   103735.9  (909 evals)
+[cma] elbow_flex    trf   139067.5  cma   138931.8  (909 evals)
+[cma] wrist_flex    trf    38443.5  cma    38423.8  (909 evals)
+[cma] wrist_roll    trf     4859.2  cma     4809.6  (909 evals)
+[bootstrap] 5/20
+[bootstrap] 10/20
+[bootstrap] 15/20
+[bootstrap] 20/20
+
+                          rmse_deg   nrmse  p95_deg  max_deg   lag_ms  ee_p50_mm  ee_p95_mm  ee_ref_p50_mm  ee_ref_p95_mm
+set        model                                                                                                         
+S1-payload identified       0.2917  0.0593   0.5494   1.3014   0.1112     1.9802     4.3881         2.0529         4.3332
+           nominal          0.4260  0.0685   0.8910   2.0815 -15.5391     2.4242     5.3261         3.6717         6.5408
+           nominal+calib    0.4260  0.0685   0.8909   2.0815 -15.5200     2.4297     5.2877         2.4816         5.3806
+           oracle           0.2909  0.0595   0.5492   1.0968  -0.4195     1.9763     4.4956         1.9763         4.4956
+S1-val     identified       0.3157  0.1122   0.5806   1.5127  -2.0782     2.2575     5.2271         2.3057         5.2531
+           nominal          0.4415  0.1214   0.7177   3.0907 -19.4239     2.5363     5.9300         3.9329         6.6628
+           nominal+calib    0.4415  0.1214   0.7178   3.0906 -19.4342     2.5409     5.9163         2.6462         5.9039
+           oracle           0.3162  0.1125   0.5884   1.3282  -4.7342     2.2532     5.3972         2.2532         5.3972
+S2-test    identified       0.2902  0.2390   0.5553   1.4079  -2.4705     2.0973     4.9461         2.1718         4.9545
+           nominal          0.4321  0.2744   0.7137   2.8456 -18.4271     2.5454     5.9775         4.0010         6.9536
+           nominal+calib    0.4321  0.2743   0.7136   2.8458 -18.4162     2.5488     5.9538         2.5990         5.9636
+           oracle           0.2913  0.2565   0.5649   1.3266  -5.3288     2.1124     5.0551         2.1124         5.0551
+[done] Phase A headline in 26769 s -> /Users/meema/Desktop/project2MIKO/so101-sysid/reports/phase_a

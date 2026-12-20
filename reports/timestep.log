@@ -1,0 +1,6 @@
+[02:28:04] timestep
+[timestep] dt 4.000 ms: rms 0.0409 deg, max 0.825 deg
+[timestep] dt 2.000 ms: rms 0.0167 deg, max 0.302 deg
+[timestep] dt 1.000 ms: rms 0.0079 deg, max 0.130 deg
+[timestep] dt 0.500 ms: rms 0.0034 deg, max 0.048 deg
+[timestep] dt 0.250 ms: rms 0.0011 deg, max 0.015 deg

@@ -1,0 +1,13 @@
+{
+ "schema": "robo-harmonize/0.1-compatible",
+ "embodiment": "so101",
+ "name": "pickplace_s106_v0.6",
+ "trajectory_family": "task",
+ "session_id": "S2",
+ "amplitude_level": 1.0,
+ "payload_kg": 0.0,
+ "meta": {
+  "seed": 106,
+  "speed": 0.6
+ }
+}

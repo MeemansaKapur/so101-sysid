@@ -8,6 +8,9 @@ remaining error lives:
 * residual vs temperature   thermal drift -> session-level re-fit needed?
 * autocorrelation           white residuals = nothing left to model; slow decay = unmodelled dynamics
 * hysteresis width          residual just after velocity reversals vs mid-stroke (backlash signature)
+* spectral peak (> 5 Hz)    a narrow peak in the residual spectrum above the commanded-motion band
+                            = a limit cycle the model lacks
+                            (backlash / dead-zone hunting), with its frequency
 
 Produces a one-page PNG + a JSON of the statistics. Exposed as ``sysid diagnose``.
 """
@@ -32,10 +35,16 @@ def _binned(x: np.ndarray, y: np.ndarray, nb: int = 15):
     edges = np.quantile(x, np.linspace(0, 1, nb + 1))
     edges = np.unique(edges)
     idx = np.clip(np.searchsorted(edges, x, side="right") - 1, 0, len(edges) - 2)
-    cx = np.array([x[idx == k].mean() for k in range(len(edges) - 1)])
-    my = np.array([y[idx == k].mean() for k in range(len(edges) - 1)])
-    sy = np.array([y[idx == k].std() for k in range(len(edges) - 1)])
+    keep = [k for k in range(len(edges) - 1) if (idx == k).sum() > 1]
+    cx = np.array([x[idx == k].mean() for k in keep])
+    my = np.array([y[idx == k].mean() for k in keep])
+    sy = np.array([y[idx == k].std() for k in keep])
     return cx, my, sy
+
+
+def _welch(x: np.ndarray, fs: float):
+    from scipy.signal import welch
+    return welch(x, fs, nperseg=min(256, len(x)))
 
 
 def acf(x: np.ndarray, nlag: int = 50) -> np.ndarray:
@@ -66,6 +75,13 @@ def diagnose(tr: Trajectory, p: ParamSet, out_png: str | Path | None = None, tit
         near = np.zeros(tr.n, bool)
         for k in rev:
             near[k:k + int(0.1 / dt)] = True
+        # spectral peak of the residual (limit cycle detection)
+        rr = np.nan_to_num(r - np.nanmean(r))
+        f, P = _welch(rr, 1.0 / dt)
+        band = (f > 5.0) & (f < 0.45 / dt)   # above the commanded-motion band (tasks/excitation < 5 Hz)
+        k = np.argmax(P * band) if band.any() else 0
+        win = band & (np.abs(f - f[k]) <= 1.0)
+        peak_frac = float(P[win].sum() / max(P[band].sum(), 1e-30)) if band.any() else 0.0
         temp = tr.extras.get("temperature")
         corr_temp = (float(np.corrcoef(np.nan_to_num(r), temp)[0, 1]) if temp is not None and np.nanstd(r) > 0
                      and np.std(temp) > 0 else None)
@@ -78,6 +94,7 @@ def diagnose(tr: Trajectory, p: ParamSet, out_png: str | Path | None = None, tit
             "acf_lag1": float(a[1]), "acf_lag10": float(a[10]) if len(a) > 10 else None,
             "frac_acf_outside_white_band": float(np.mean(np.abs(a[1:]) > conf[j])),
             "corr_with_temperature": corr_temp,
+            "spectral_peak_hz": float(f[k]), "spectral_peak_power_frac": peak_frac,
         }
     worst = max(stats["per_joint"].items(), key=lambda kv: kv[1]["rmse_deg"])
     flags = []
@@ -90,6 +107,9 @@ def diagnose(tr: Trajectory, p: ParamSet, out_png: str | Path | None = None, tit
         if s["coulomb_signature_deg"] is not None and abs(s["coulomb_signature_deg"]) > 0.1:
             flags.append(f"{jn}: residual flips sign with velocity ({s['coulomb_signature_deg']:+.3f} deg) "
                          f"-> Coulomb friction mis-modelled")
+        if s["spectral_peak_power_frac"] > 0.25:
+            flags.append(f"{jn}: {100 * s['spectral_peak_power_frac']:.0f}% of residual power within ±1 Hz of "
+                         f"{s['spectral_peak_hz']:.1f} Hz -> limit cycle the model lacks (backlash / dead-zone hunting)")
         if s["corr_with_temperature"] is not None and abs(s["corr_with_temperature"]) > 0.5:
             flags.append(f"{jn}: residual tracks temperature (r={s['corr_with_temperature']:.2f}) -> thermal drift")
     stats["worst_joint"] = worst[0]

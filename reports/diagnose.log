@@ -1,0 +1,45 @@
+identified
+  pickplace_s106_v1.6
+  shoulder_pan
+  shoulder_pan: 52% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  elbow_flex: 44% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  wrist_flex: 39% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+nominal
+  pickplace_s106_v1.6
+  wrist_flex
+  shoulder_pan: residual strongly autocorrelated (acf@100ms=0.54) -> unmodelled dynamics
+  shoulder_pan: residual flips sign with velocity (+0.382 deg) -> Coulomb friction mis-modelled
+  shoulder_pan: 52% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  shoulder_lift: residual strongly autocorrelated (acf@100ms=0.74) -> unmodelled dynamics
+  shoulder_lift: residual flips sign with velocity (+0.937 deg) -> Coulomb friction mis-modelled
+  elbow_flex: residual flips sign with velocity (+0.270 deg) -> Coulomb friction mis-modelled
+  elbow_flex: 44% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  wrist_flex: residual strongly autocorrelated (acf@100ms=0.74) -> unmodelled dynamics
+  wrist_flex: residual flips sign with velocity (+0.939 deg) -> Coulomb friction mis-modelled
+  wrist_flex: 40% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+identified
+  fourier_s41
+  wrist_flex
+  shoulder_pan: error concentrates after velocity reversals (0.319 vs 0.094 deg) -> backlash / stiction
+  shoulder_pan: 77% of residual power within ±1 Hz of 16.4 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  shoulder_lift: error concentrates after velocity reversals (0.168 vs 0.090 deg) -> backlash / stiction
+  shoulder_lift: 33% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  elbow_flex: error concentrates after velocity reversals (0.238 vs 0.065 deg) -> backlash / stiction
+  elbow_flex: 57% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  wrist_flex: error concentrates after velocity reversals (0.329 vs 0.069 deg) -> backlash / stiction
+  wrist_flex: 58% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+nominal
+  fourier_s41
+  wrist_flex
+  shoulder_pan: error concentrates after velocity reversals (0.363 vs 0.077 deg) -> backlash / stiction
+  shoulder_pan: residual flips sign with velocity (+0.145 deg) -> Coulomb friction mis-modelled
+  shoulder_pan: 77% of residual power within ±1 Hz of 16.4 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  shoulder_lift: residual strongly autocorrelated (acf@100ms=0.53) -> unmodelled dynamics
+  shoulder_lift: residual flips sign with velocity (+0.284 deg) -> Coulomb friction mis-modelled
+  shoulder_lift: 33% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  elbow_flex: error concentrates after velocity reversals (0.281 vs 0.183 deg) -> backlash / stiction
+  elbow_flex: residual flips sign with velocity (+0.128 deg) -> Coulomb friction mis-modelled
+  elbow_flex: 57% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  wrist_flex: residual flips sign with velocity (+0.125 deg) -> Coulomb friction mis-modelled
+  wrist_flex: 58% of residual power within ±1 Hz of 17.2 Hz -> limit cycle the model lacks (backlash / dead-zone hunting)
+  wrist_roll: residual flips sign with velocity (+0.225 deg) -> Coulomb friction mis-modelled
